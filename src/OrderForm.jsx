@@ -16,17 +16,27 @@ const buildOrderMessage = ({
   note,
 }) =>
   [
-    `Hi ${brandName}, I'd like to order:`,
+    `🥟🍝 *New Order - ${brandName}*`,
+    ``,
+    `*ORDER DETAILS*`,
     ...lines.map(
-      (item) => `${item.quantity} x ${item.name} = ₹${item.price * item.quantity}`,
+      (item) =>
+        `• ${item.quantity} × ${item.name} — *₹${item.price * item.quantity}*`,
     ),
+    ``,
+    `*BILL SUMMARY*`,
     `Subtotal: ₹${subtotal}`,
     `Delivery charge: ₹${deliveryCharge}`,
-    ...(discount > 0 ? [`Discount: -₹${discount}`] : []),
-    `Total: ₹${total}`,
-    `Address: ${address}`,
-    `Payment: ${payment}`,
-    ...(note ? [`Note: ${note}`] : []),
+    ...(discount > 0 ? [`Discount: -₹${discount} 🎉`] : []),
+    `━━━━━━━━━━━━━━`,
+    `*Total: ₹${total}*`,
+    ``,
+    `*DELIVERY DETAILS*`,
+    `📍 Address: ${address}`,
+    `💳 Payment: ${payment === "COD" ? "Cash on delivery" : "UPI"}`,
+    ...(note ? [`📝 Note: ${note}`] : []),
+    ``,
+    `Please confirm my order. Thank you! 🙏`,
   ].join("\n");
 
 function OrderForm({ brandName, items, quantities, onQuantityChange, createOrderLink }) {
