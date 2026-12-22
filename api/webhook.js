@@ -1,10 +1,28 @@
 import crypto from "node:crypto";
 
+// const REPLY = `Hi! Welcome to Yummy's Hub 🥟🍝
+
+// Thanks for your message. We'll reply to you soon.
+
+// See our menu: https://yummyshub.vercel.app`;
+
 const REPLY = `Hi! Welcome to Yummy's Hub 🥟🍝
 
-Thanks for your message. We'll reply to you soon.
+*MOMO (6 pcs)*
+Veg Momo: ₹80
+Veg Corn Cheese: ₹110
+Veg Paneer Momo: ₹110
+Veg Fried Momo: ₹100
 
-See our menu: https://yummyshub.vercel.app`;
+*PASTA (1 bowl)*
+Penne Pasta: ₹130
+Macaroni Pasta: ₹120
+
+🗓 Open: Saturday & Sunday
+🛵 Delivery: Madipakkam, about 30 minutes
+💵 Payment: COD & UPI
+
+To order: https://wa.me/919047343441`;
 
 async function sendText(to, body) {
   const version = process.env.WHATSAPP_GRAPH_API_VERSION || "v25.0";
