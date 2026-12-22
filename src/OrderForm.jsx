@@ -4,12 +4,25 @@ import "./OrderForm.css";
 
 const PAYMENT_OPTIONS = ["COD", "UPI"];
 
-const buildOrderMessage = ({ brandName, lines, total, address, payment, note }) =>
+const buildOrderMessage = ({
+  brandName,
+  lines,
+  subtotal,
+  deliveryCharge,
+  discount,
+  total,
+  address,
+  payment,
+  note,
+}) =>
   [
     `Hi ${brandName}, I'd like to order:`,
     ...lines.map(
       (item) => `${item.quantity} x ${item.name} = ₹${item.price * item.quantity}`,
     ),
+    `Subtotal: ₹${subtotal}`,
+    `Delivery charge: ₹${deliveryCharge}`,
+    ...(discount > 0 ? [`Discount: -₹${discount}`] : []),
     `Total: ₹${total}`,
     `Address: ${address}`,
     `Payment: ${payment}`,
@@ -25,7 +38,13 @@ function OrderForm({ brandName, items, quantities, onQuantityChange, createOrder
   const lines = items
     .map((item) => ({ ...item, quantity: quantities[item.name] || 0 }))
     .filter((item) => item.quantity > 0);
-  const total = lines.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const subtotal = lines.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
+  const discount = subtotal > 500 ? 10 : 0;
+  const deliveryCharge = subtotal > 0 ? 30 : 0;
+  const total = subtotal - discount + deliveryCharge;
 
   const itemsError = submitted && lines.length === 0;
   const addressError = submitted && !address.trim();
@@ -49,6 +68,9 @@ function OrderForm({ brandName, items, quantities, onQuantityChange, createOrder
       buildOrderMessage({
         brandName,
         lines,
+        subtotal,
+        deliveryCharge,
+        discount,
         total,
         address: address.trim(),
         payment,
@@ -158,6 +180,25 @@ function OrderForm({ brandName, items, quantities, onQuantityChange, createOrder
               value={note}
               onChange={(event) => setNote(event.target.value)}
             />
+
+            {subtotal > 0 && (
+              <div className="order-breakdown">
+                <div>
+                  <span>Subtotal</span>
+                  <span>₹{subtotal}</span>
+                </div>
+                <div>
+                  <span>Delivery charge</span>
+                  <span>₹{deliveryCharge}</span>
+                </div>
+                {discount > 0 && (
+                  <div className="order-discount">
+                    <span>Discount</span>
+                    <span>-₹{discount}</span>
+                  </div>
+                )}
+              </div>
+            )}
 
             <div className="order-total" aria-live="polite">
               <span>Total</span>
