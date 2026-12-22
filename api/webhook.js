@@ -12,11 +12,13 @@ const REPLY = `Hi! Welcome to Yummy's Hub 🥟🍝
 Veg Momo: ₹80
 Veg Corn Cheese: ₹110
 Veg Paneer Momo: ₹110
-Veg Fried Momo: ₹100
 
 *PASTA (1 bowl)*
 Penne Pasta: ₹130
 Macaroni Pasta: ₹120
+
+*BEVERAGE (300 ml)*
+Blue Curacao Mojito: ₹59
 
 🗓 Open: Saturday & Sunday
 🛵 Delivery: Madipakkam, about 30 minutes

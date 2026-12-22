@@ -43,18 +43,6 @@ const menuItems = [
     alt: "Steamed vegetable momos served with dipping sauce",
   },
   {
-    name: "Veg Fried Momo",
-    price: 100,
-    portion: "6 pcs",
-    category: "Momo",
-    description:
-      "Crispy fried momos filled with a delicious blend of vegetables.",
-    tag: "Crispy delight",
-    image:
-      "https://images.unsplash.com/photo-1638502521795-89107ac5e246?auto=format&fit=crop&w=900&q=85",
-    alt: "Pan-fried dumplings on a dark plate",
-  },
-  {
     name: "Penne Pasta",
     price: 130,
     portion: "1 bowl",
@@ -75,6 +63,17 @@ const menuItems = [
     image:
       "https://images.unsplash.com/photo-1752095809237-1fe8b70995a2?auto=format&fit=crop&w=900&q=85",
     alt: "Macaroni and cheese served on a white plate",
+  },
+  {
+    name: "Blue Curacao Mojito",
+    price: 59,
+    portion: "300 ml",
+    category: "Beverage",
+    description: "A refreshing blue mojito with citrusy, cool notes.",
+    tag: "Cool & refreshing",
+    image:
+      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85",
+    alt: "A refreshing blue mojito in a chilled glass",
   },
 ];
 
