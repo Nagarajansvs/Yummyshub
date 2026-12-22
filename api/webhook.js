@@ -44,6 +44,36 @@ async function sendText(to, body) {
   else console.error("Reply failed:", res.status, await res.text());
 }
 
+async function sendOrderConfirmationButtons(to) {
+  const version = process.env.WHATSAPP_GRAPH_API_VERSION || "v25.0";
+  const url = `https://graph.facebook.com/${version}/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      recipient_type: "individual",
+      to,
+      type: "interactive",
+      interactive: {
+        type: "button",
+        body: { text: "Please confirm this Yummy's Hub order." },
+        action: {
+          buttons: [
+            { type: "reply", reply: { id: "order_yes", title: "Yes" } },
+            { type: "reply", reply: { id: "order_no", title: "No" } },
+          ],
+        },
+      },
+    }),
+  });
+  if (res.ok) console.log("Confirmation buttons sent");
+  else console.error("Confirmation buttons failed:", res.status, await res.text());
+}
+
 export async function GET(request) {
   const q = new URL(request.url).searchParams;
   const token = process.env.WHATSAPP_VERIFY_TOKEN;
@@ -77,9 +107,22 @@ export async function POST(request) {
   const msg = value?.messages?.[0];
   if (msg) {
     console.log("New message:", msg.type, msg.text?.body);
-    if (msg.type === "text") {
+    if (msg.type === "interactive") {
+      const replyId = msg.interactive?.button_reply?.id;
+      const response =
+        replyId === "order_yes"
+          ? "Thank you! Your order is confirmed. We will prepare it with love."
+          : replyId === "order_no"
+            ? "Your order was not confirmed. Send us a WhatsApp message whenever you want to order again."
+            : "Please choose Yes or No.";
       try {
-        await sendText(msg.from, REPLY);
+        await sendText(msg.from, response);
+      } catch (err) {
+        console.error("Reply failed:", err.message);
+      }
+    } else if (msg.type === "text") {
+      try {
+        await sendOrderConfirmationButtons(msg.from);
       } catch (err) {
         console.error("Reply failed:", err.message);
       }

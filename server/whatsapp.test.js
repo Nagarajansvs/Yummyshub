@@ -5,6 +5,7 @@ import { createWhatsAppServer } from "./index.js";
 import {
   createIdempotentReplySender,
   extractIncomingMessages,
+  sendWhatsAppThankYou,
   verifyWebhookSignature,
 } from "./whatsapp.js";
 
@@ -47,8 +48,33 @@ test("extracts incoming messages and ignores status-only changes", () => {
       id: "message-id",
       recipient: "919999999999",
       phoneNumberId: "phone-id",
+      type: "text",
+      replyId: undefined,
     },
   ]);
+});
+
+test("sends WhatsApp Yes and No confirmation buttons", async () => {
+  let sentBody;
+  await sendWhatsAppThankYou(
+    { id: "message-id", recipient: "919999999999", type: "text" },
+    {
+      env: {
+        WHATSAPP_ACCESS_TOKEN: "test-token",
+        WHATSAPP_PHONE_NUMBER_ID: "phone-id",
+      },
+      fetchImpl: async (_url, options) => {
+        sentBody = JSON.parse(options.body);
+        return { ok: true };
+      },
+    },
+  );
+
+  assert.equal(sentBody.type, "interactive");
+  assert.deepEqual(
+    sentBody.interactive.action.buttons.map((button) => button.reply.title),
+    ["Yes", "No"],
+  );
 });
 
 test("does not send duplicate replies for a repeated webhook message", async () => {

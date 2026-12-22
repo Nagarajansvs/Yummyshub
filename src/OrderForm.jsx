@@ -36,10 +36,16 @@ const buildOrderMessage = ({
     `💳 Payment: ${payment === "COD" ? "Cash on delivery" : "UPI"}`,
     ...(note ? [`📝 Note: ${note}`] : []),
     ``,
-    `Please confirm my order. Thank you! 🙏`,
+    `Please confirm my order. Thank you! 🎉`,
   ].join("\n");
 
-function OrderForm({ brandName, items, quantities, onQuantityChange, createOrderLink }) {
+function OrderForm({
+  brandName,
+  items,
+  quantities,
+  onQuantityChange,
+  createOrderLink,
+}) {
   const [address, setAddress] = useState("");
   const [payment, setPayment] = useState("COD");
   const [note, setNote] = useState("");
@@ -64,7 +70,9 @@ function OrderForm({ brandName, items, quantities, onQuantityChange, createOrder
     setSubmitted(true);
 
     if (lines.length === 0) {
-      document.getElementById("order-items").scrollIntoView({ block: "center" });
+      document
+        .getElementById("order-items")
+        .scrollIntoView({ block: "center" });
       return;
     }
     if (!address.trim()) {
@@ -128,7 +136,9 @@ function OrderForm({ brandName, items, quantities, onQuantityChange, createOrder
                   <QuantityPicker
                     name={item.name}
                     quantity={quantities[item.name] || 0}
-                    onChange={(quantity) => onQuantityChange(item.name, quantity)}
+                    onChange={(quantity) =>
+                      onQuantityChange(item.name, quantity)
+                    }
                   />
                 </li>
               ))}
@@ -155,7 +165,9 @@ function OrderForm({ brandName, items, quantities, onQuantityChange, createOrder
               value={address}
               onChange={(event) => setAddress(event.target.value)}
               aria-invalid={addressError}
-              aria-describedby={addressError ? "order-address-error" : undefined}
+              aria-describedby={
+                addressError ? "order-address-error" : undefined
+              }
             />
             {addressError && (
               <p className="order-error" id="order-address-error" role="alert">

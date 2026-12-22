@@ -1,7 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const THANK_YOU_MESSAGE =
-  "Vanakkam! Thanks for contacting Yummy's Hub 😊 We received your message and will confirm your order shortly.";
+  "Please confirm this Yummy's Hub order.";
+export const ORDER_CONFIRMED_MESSAGE =
+  "Thank you! Your order is confirmed. We will prepare it with love.";
+export const ORDER_CANCELLED_MESSAGE =
+  "Your order was not confirmed. Send us a WhatsApp message whenever you want to order again.";
 
 export function constantTimeStringEqual(first, second) {
   if (typeof first !== "string" || typeof second !== "string") {
@@ -62,6 +66,8 @@ export function extractIncomingMessages(payload) {
           id: message.id,
           recipient,
           phoneNumberId: value?.metadata?.phone_number_id,
+          type: message.type,
+          replyId: message.interactive?.button_reply?.id,
         });
       }
     }
@@ -121,6 +127,49 @@ export async function sendWhatsAppThankYou(
     throw new Error("WHATSAPP_GRAPH_API_VERSION must look like v24.0.");
   }
 
+  const isInteractiveReply = message.type === "interactive";
+  let payload;
+
+  if (isInteractiveReply) {
+    const body =
+      message.replyId === "order_yes"
+        ? ORDER_CONFIRMED_MESSAGE
+        : message.replyId === "order_no"
+          ? ORDER_CANCELLED_MESSAGE
+          : "Please choose Yes or No.";
+
+    payload = {
+      messaging_product: "whatsapp",
+      recipient_type: "individual",
+      to: message.recipient,
+      type: "text",
+      text: { preview_url: false, body },
+    };
+  } else {
+    payload = {
+      messaging_product: "whatsapp",
+      recipient_type: "individual",
+      to: message.recipient,
+      type: "interactive",
+      interactive: {
+        type: "button",
+        body: { text: THANK_YOU_MESSAGE },
+        action: {
+          buttons: [
+            {
+              type: "reply",
+              reply: { id: "order_yes", title: "Yes" },
+            },
+            {
+              type: "reply",
+              reply: { id: "order_no", title: "No" },
+            },
+          ],
+        },
+      },
+    };
+  }
+
   const response = await fetchImpl(
     `https://graph.facebook.com/${apiVersion}/${phoneNumberId}/messages`,
     {
@@ -129,16 +178,7 @@ export async function sendWhatsAppThankYou(
         Authorization: `Bearer ${accessToken}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        messaging_product: "whatsapp",
-        recipient_type: "individual",
-        to: message.recipient,
-        type: "text",
-        text: {
-          preview_url: false,
-          body: THANK_YOU_MESSAGE,
-        },
-      }),
+      body: JSON.stringify(payload),
       signal: AbortSignal.timeout(15000),
     },
   );
