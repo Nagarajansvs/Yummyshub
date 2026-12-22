@@ -43,37 +43,81 @@ const menuItems = [
     alt: "Steamed vegetable momos served with dipping sauce",
   },
   {
-    name: "Penne Pasta",
+    name: "Penne Pasta (Red Sauce)",
     price: 130,
     portion: "1 bowl",
     category: "Pasta",
-    description: "Penne pasta tossed in a delicious, homestyle sauce.",
-    tag: "Pasta comfort",
+    description: "Penne pasta tossed in a flavourful homestyle tomato sauce.",
+    tag: "Red sauce",
     image:
       "https://images.unsplash.com/photo-1777333033368-6bbb5d022a08?auto=format&fit=crop&w=900&q=85",
-    alt: "Penne pasta with creamy tomato sauce on a white plate",
+    alt: "Penne pasta with red tomato sauce on a white plate",
   },
   {
-    name: "Macaroni Pasta",
+    name: "Penne Pasta (White Sauce)",
+    price: 130,
+    portion: "1 bowl",
+    category: "Pasta",
+    description: "Penne pasta coated in a creamy, comforting white sauce.",
+    tag: "White sauce",
+    image:
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",
+    alt: "Penne pasta with creamy white sauce",
+  },
+  {
+    name: "Macaroni Pasta (Red Sauce)",
     price: 120,
     portion: "1 bowl",
     category: "Pasta",
-    description: "A cosy macaroni favourite, freshly cooked to order.",
-    tag: "Made fresh",
+    description: "Macaroni pasta cooked in a tasty, homestyle tomato sauce.",
+    tag: "Red sauce",
     image:
       "https://images.unsplash.com/photo-1752095809237-1fe8b70995a2?auto=format&fit=crop&w=900&q=85",
-    alt: "Macaroni and cheese served on a white plate",
+    alt: "Macaroni pasta with red sauce",
+  },
+  {
+    name: "Macaroni Pasta (White Sauce)",
+    price: 120,
+    portion: "1 bowl",
+    category: "Pasta",
+    description: "Macaroni pasta tossed in smooth, creamy white sauce.",
+    tag: "White sauce",
+    image:
+      "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85",
+    alt: "Macaroni pasta with creamy white sauce",
+  },
+  {
+    name: "Peach Mojito",
+    price: 59,
+    portion: "300 ml",
+    category: "Mojito",
+    description: "A refreshing peach mojito with fruity, cool notes.",
+    tag: "Peach",
+    image:
+      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85",
+    alt: "A refreshing peach mojito in a chilled glass",
+  },
+  {
+    name: "Green Apple Mojito",
+    price: 59,
+    portion: "300 ml",
+    category: "Mojito",
+    description: "A crisp green apple mojito with a refreshing citrus finish.",
+    tag: "Green apple",
+    image:
+      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85",
+    alt: "A refreshing green apple mojito in a chilled glass",
   },
   {
     name: "Blue Curacao Mojito",
     price: 59,
     portion: "300 ml",
-    category: "Beverage",
-    description: "A refreshing blue mojito with citrusy, cool notes.",
-    tag: "Cool & refreshing",
+    category: "Mojito",
+    description: "A vibrant blue curacao mojito with citrusy, cool notes.",
+    tag: "Blue curacao",
     image:
       "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=85",
-    alt: "A refreshing blue mojito in a chilled glass",
+    alt: "A refreshing blue curacao mojito in a chilled glass",
   },
 ];
 
@@ -223,46 +267,58 @@ function App() {
           </div>
 
           <div className="menu-toolbar">
-            <span className="menu-count">Six handmade favourites</span>
-            <div className="menu-offers" aria-label="Delivery and discount details">
+            <span className="menu-count">Ten favourites</span>
+            <div
+              className="menu-offers"
+              aria-label="Delivery and discount details"
+            >
               <span>Delivery charge: ₹30</span>
               <span>₹10 discount on purchases above ₹500</span>
             </div>
           </div>
 
-          <div className="row g-4 menu-grid">
-            {menuItems.map((item, index) => (
-              <div className="col-12 col-sm-6 col-lg-4" key={item.name}>
-                <article className={`menu-card menu-card-${index + 1}`}>
-                  <div className="menu-card-image">
-                    <img src={item.image} alt={item.alt} loading="lazy" />
-                    <span className="menu-tag">{item.tag}</span>
-                    <span className="menu-number">
-                      0{menuItems.indexOf(item) + 1}
-                    </span>
-                  </div>
-                  <div className="menu-card-body">
-                    <span className="menu-category">{item.category}</span>
-                    <h3>{item.name}</h3>
-                    <p>{item.description}</p>
-                    <div className="menu-card-order">
-                      <span className="menu-price">
-                        ₹{item.price}
-                        <small>{item.portion}</small>
-                      </span>
-                      <QuantityPicker
-                        name={item.name}
-                        quantity={quantities[item.name] || 0}
-                        onChange={(quantity) =>
-                          changeQuantity(item.name, quantity)
-                        }
-                      />
+          {["Momo", "Pasta", "Mojito"].map((category) => (
+            <div className="menu-category-section" key={category}>
+              <h3 className="menu-category-heading">{category}</h3>
+              <div className="row g-4 menu-grid">
+                {menuItems
+                  .filter((item) => item.category === category)
+                  .map((item) => (
+                    <div className="col-12 col-sm-6 col-lg-3" key={item.name}>
+                      <article
+                        className={`menu-card menu-card-${menuItems.indexOf(item) + 1}`}
+                      >
+                        <div className="menu-card-image">
+                          <img src={item.image} alt={item.alt} loading="lazy" />
+                          <span className="menu-tag">{item.tag}</span>
+                          <span className="menu-number">
+                            0{menuItems.indexOf(item) + 1}
+                          </span>
+                        </div>
+                        <div className="menu-card-body">
+                          <span className="menu-category">{item.category}</span>
+                          <h3>{item.name}</h3>
+                          <p>{item.description}</p>
+                          <div className="menu-card-order">
+                            <span className="menu-price">
+                              ₹{item.price}
+                              <small>{item.portion}</small>
+                            </span>
+                            <QuantityPicker
+                              name={item.name}
+                              quantity={quantities[item.name] || 0}
+                              onChange={(quantity) =>
+                                changeQuantity(item.name, quantity)
+                              }
+                            />
+                          </div>
+                        </div>
+                      </article>
                     </div>
-                  </div>
-                </article>
+                  ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
           <p className="menu-footnote">
             All dishes are prepared fresh to order. Please let us know about any
             food allergies.

@@ -14,10 +14,14 @@ Veg Corn Cheese: ₹110
 Veg Paneer Momo: ₹110
 
 *PASTA (1 bowl)*
-Penne Pasta: ₹130
-Macaroni Pasta: ₹120
+Penne Pasta (Red Sauce): ₹130
+Penne Pasta (White Sauce): ₹130
+Macaroni Pasta (Red Sauce): ₹120
+Macaroni Pasta (White Sauce): ₹120
 
-*BEVERAGE (300 ml)*
+*MOJITO (300 ml)*
+Peach Mojito: ₹59
+Green Apple Mojito: ₹59
 Blue Curacao Mojito: ₹59
 
 🗓 Open: Saturday & Sunday
