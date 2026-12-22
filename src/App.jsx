@@ -1,7 +1,7 @@
 import React from "react";
 
 const BRAND_NAME = "Yummy's Hub";
-const WHATSAPP_NUMBER = "919962914472";
+const WHATSAPP_NUMBER = "919047343441";
 
 const createWhatsAppOrderLink = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
