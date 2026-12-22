@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
+import OrderForm from "./OrderForm.jsx";
+import QuantityPicker from "./QuantityPicker.jsx";
 
 const BRAND_NAME = "Yummy's Hub";
 const WHATSAPP_NUMBER = "919047343441";
@@ -9,6 +11,8 @@ const createWhatsAppOrderLink = (message) =>
 const menuItems = [
   {
     name: "Veg Momo",
+    price: 80,
+    portion: "6 pcs",
     category: "Momo",
     description: "Soft, savoury veggie-filled momos, made fresh at home.",
     tag: "Homestyle favourite",
@@ -18,6 +22,8 @@ const menuItems = [
   },
   {
     name: "Veg Corn Cheese",
+    price: 110,
+    portion: "6 pcs",
     category: "Momo",
     description: "Sweet corn and melty cheese wrapped in a tender momo.",
     tag: "Cheesy goodness",
@@ -27,6 +33,8 @@ const menuItems = [
   },
   {
     name: "Veg Paneer Momo",
+    price: 110,
+    portion: "6 pcs",
     category: "Momo",
     description: "A comforting paneer filling with a homestyle veggie touch.",
     tag: "Made with care",
@@ -36,6 +44,8 @@ const menuItems = [
   },
   {
     name: "Veg Fried Momo",
+    price: 100,
+    portion: "6 pcs",
     category: "Momo",
     description:
       "Crispy fried momos filled with a delicious blend of vegetables.",
@@ -46,6 +56,8 @@ const menuItems = [
   },
   {
     name: "Penne Pasta",
+    price: 130,
+    portion: "1 bowl",
     category: "Pasta",
     description: "Penne pasta tossed in a delicious, homestyle sauce.",
     tag: "Pasta comfort",
@@ -55,6 +67,8 @@ const menuItems = [
   },
   {
     name: "Macaroni Pasta",
+    price: 120,
+    portion: "1 bowl",
     category: "Pasta",
     description: "A cosy macaroni favourite, freshly cooked to order.",
     tag: "Made fresh",
@@ -65,6 +79,11 @@ const menuItems = [
 ];
 
 function App() {
+  const [quantities, setQuantities] = useState({});
+
+  const changeQuantity = (name, quantity) =>
+    setQuantities((current) => ({ ...current, [name]: quantity }));
+
   return (
     <>
       <header className="site-header">
@@ -107,15 +126,8 @@ function App() {
               <a className="nav-link" href="#goodness">
                 Our goodness
               </a>
-              <a
-                className="btn btn-terracotta nav-order"
-                href={createWhatsAppOrderLink(
-                  `Hi ${BRAND_NAME}, I'd like to place an order.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Order on WhatsApp <span aria-hidden="true">↗</span>
+              <a className="btn btn-terracotta nav-order" href="#order">
+                Order now <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -138,15 +150,8 @@ function App() {
               delivered with a little extra love.
             </p>
             <div className="hero-actions">
-              <a
-                href={createWhatsAppOrderLink(
-                  `Hi ${BRAND_NAME}, I'd like to place an order.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-terracotta btn-lg"
-              >
-                Order on WhatsApp <span aria-hidden="true">↗</span>
+              <a href="#order" className="btn btn-terracotta btn-lg">
+                Order now <span aria-hidden="true">↓</span>
               </a>
               <span className="made-note">
                 <span aria-hidden="true">✳</span> Freshly made, never fussy
@@ -237,16 +242,19 @@ function App() {
                     <span className="menu-category">{item.category}</span>
                     <h3>{item.name}</h3>
                     <p>{item.description}</p>
-                    <a
-                      className="menu-order-link"
-                      href={createWhatsAppOrderLink(
-                        `Hi ${BRAND_NAME}, I'd like to order ${item.name}.`,
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Order on WhatsApp <span aria-hidden="true">↗</span>
-                    </a>
+                    <div className="menu-card-order">
+                      <span className="menu-price">
+                        ₹{item.price}
+                        <small>{item.portion}</small>
+                      </span>
+                      <QuantityPicker
+                        name={item.name}
+                        quantity={quantities[item.name] || 0}
+                        onChange={(quantity) =>
+                          changeQuantity(item.name, quantity)
+                        }
+                      />
+                    </div>
                   </div>
                 </article>
               </div>
@@ -257,6 +265,14 @@ function App() {
             food allergies.
           </p>
         </section>
+
+        <OrderForm
+          brandName={BRAND_NAME}
+          items={menuItems}
+          quantities={quantities}
+          onQuantityChange={changeQuantity}
+          createOrderLink={createWhatsAppOrderLink}
+        />
 
         <section className="story-section" id="our-story">
           <div className="page-container story-layout">
@@ -301,15 +317,8 @@ function App() {
               Make today a little <em>yummier.</em>
             </h2>
           </div>
-          <a
-            href={createWhatsAppOrderLink(
-              `Hi ${BRAND_NAME}, I'd like to place an order.`,
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-terracotta"
-          >
-            Order on WhatsApp <span aria-hidden="true">↗</span>
+          <a href="#order" className="btn btn-terracotta">
+            Order now <span aria-hidden="true">↑</span>
           </a>
         </section>
       </main>

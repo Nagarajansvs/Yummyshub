@@ -488,6 +488,25 @@ a {
   font-weight: 600;
 }
 
+.menu-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-card-heading h3 {
+  min-width: 0;
+}
+
+.menu-price {
+  flex-shrink: 0;
+  color: var(--dark-terracotta);
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+
 .menu-card-body p {
   /* min-height: 38px; */
   margin-bottom: 14px;
