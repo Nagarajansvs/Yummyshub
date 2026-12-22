@@ -1,5 +1,31 @@
 import crypto from "node:crypto";
 
+const REPLY = `Hi! Welcome to Yummy's Hub 🥟🍝
+
+Thanks for your message. We'll reply to you soon.
+
+See our menu: https://yummyshub.vercel.app`;
+
+async function sendText(to, body) {
+  const version = process.env.WHATSAPP_GRAPH_API_VERSION || "v25.0";
+  const url = `https://graph.facebook.com/${version}/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      to,
+      type: "text",
+      text: { body },
+    }),
+  });
+  if (res.ok) console.log("Reply sent");
+  else console.error("Reply failed:", res.status, await res.text());
+}
+
 export async function GET(request) {
   const q = new URL(request.url).searchParams;
   const token = process.env.WHATSAPP_VERIFY_TOKEN;
@@ -31,6 +57,15 @@ export async function POST(request) {
 
   const value = JSON.parse(raw).entry?.[0]?.changes?.[0]?.value;
   const msg = value?.messages?.[0];
-  if (msg) console.log("New message:", msg.type, msg.text?.body);
+  if (msg) {
+    console.log("New message:", msg.type, msg.text?.body);
+    if (msg.type === "text") {
+      try {
+        await sendText(msg.from, REPLY);
+      } catch (err) {
+        console.error("Reply failed:", err.message);
+      }
+    }
+  }
   return new Response("OK", { status: 200 });
 }
