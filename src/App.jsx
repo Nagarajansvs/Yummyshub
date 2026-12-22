@@ -225,6 +225,10 @@ function App() {
 
           <div className="menu-toolbar">
             <span className="menu-count">Six handmade favourites</span>
+            <div className="menu-offers" aria-label="Delivery and discount details">
+              <span>Delivery charge: ₹30</span>
+              <span>₹10 discount on purchases above ₹500</span>
+            </div>
           </div>
 
           <div className="row g-4 menu-grid">
